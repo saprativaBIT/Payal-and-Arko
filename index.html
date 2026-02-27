@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Payal ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url('payal.jpg') no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+/* Tap Screen */
+#tapScreen{
+    font-size:28px;
+    cursor:pointer;
+    animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{opacity:0.6;}
+    to{opacity:1;}
+}
+
+/* Main Content */
+#mainContent{
+    display:none;
+    max-width:90%;
+}
+
+/* Poem */
+#poem{
+    font-size:22px;
+    margin-bottom:30px;
+    animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.2s;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    background:gray;
+    color:white;
+    position:relative;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Birds */
+.bird{
+    position:fixed;
+    font-size:22px;
+    animation:fly 12s linear infinite;
+}
+
+@keyframes fly{
+    from{left:-10%;}
+    to{left:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="tapScreen" onclick="startExperience()">
+Tap Me 🥰
+</div>
+
+<div id="mainContent">
+<div id="poem">
+Nothing spectacular, not a storm,<br>
+Just simple, safe, quiet and warm 🥰<br><br>
+And if you are free tomorrow for a while,<br>
+I'd love to sit and see you smile 😘<br><br>
+Will you go on a date with me tomorrow, Payal? ❤️
+</div>
+
+<button id="yesBtn" onclick="sayYes()">YES 😍</button>
+<button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+</div>
+
+<script>
+
+function startExperience(){
+    document.getElementById("tapScreen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+    createHearts();
+    createBirds();
+}
+
+function sayYes(){
+    alert("Yayyy 🥰😘 See you tomorrow Payal ❤️");
+}
+
+/* CRAZY FAST NO BUTTON */
+function moveNo(){
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.style.position="fixed";
+
+    let maxX = window.innerWidth - noBtn.offsetWidth;
+    let maxY = window.innerHeight - noBtn.offsetHeight;
+
+    let randomX = Math.random()*maxX;
+    let randomY = Math.random()*maxY;
+
+    noBtn.style.left=randomX+"px";
+    noBtn.style.top=randomY+"px";
+
+    let rotate=Math.random()*360;
+    noBtn.style.transform="rotate("+rotate+"deg)";
+
+    const funnyTexts=[
+        "No 🙈",
+        "Are you sure? 😜",
+        "Think again 😏",
+        "Catch me 😂",
+        "Nooo 😝",
+        "Hehe try again 😆"
+    ];
+
+    noBtn.innerHTML=funnyTexts[Math.floor(Math.random()*funnyTexts.length)];
+}
+
+document.getElementById("noBtn").addEventListener("click", moveNo);
+
+/* Hearts */
+function createHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(20+Math.random()*20)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },400);
+}
+
+/* Birds */
+function createBirds(){
+    setInterval(()=>{
+        const bird=document.createElement("div");
+        bird.classList.add("bird");
+        bird.innerHTML="🕊️";
+        bird.style.top=Math.random()*80+"vh";
+        document.body.appendChild(bird);
+        setTimeout(()=>bird.remove(),12000);
+    },4000);
+}
+
+</script>
+
+</body>
+</html>
